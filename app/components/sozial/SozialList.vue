@@ -1,19 +1,38 @@
 <script setup lang="ts">
-import SozialItem from "./SozialItem.vue";
+import { useStore } from "~/store/store";
 
-import { useStore } from "../../store/store";
 const store = useStore();
 </script>
 
 <template>
-  <div class="">
-    <div class="px-[40px] mt-8 flex gap-4">
-      <SozialItem
-        v-for="item in store.list"
-        :name="item.name"
-        :url="item.url"
-      />
-    </div>
-    <div class="w-100 h-[1px] bg-stone-200/50 mt-5"></div>
-  </div>
+  <ul class="social-links">
+    <li v-for="item in store.socialLinks" :key="item.url">
+      <NuxtLink :to="item.url" external>
+        {{ item.name }} <span aria-hidden="true">↗</span>
+      </NuxtLink>
+    </li>
+  </ul>
 </template>
+
+<style scoped>
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.social-links a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0.55rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.social-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+</style>

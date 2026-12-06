@@ -1,7 +1,9 @@
+<script setup lang="ts">
+useHead({ htmlAttrs: { lang: "de" } });
+</script>
+
 <template>
-  <div class="container mx-auto">
-    <NuxtLayout>
-      <NuxtPage />
-    </NuxtLayout>
-  </div>
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
 </template>

@@ -1,18 +1,20 @@
-<script setup>
-import { useStore } from "../../store/store_beruf"; 
-const {study} = useStore();
+<script setup lang="ts">
+import { useStore } from "~/store/store_beruf";
 
+const { study } = useStore();
 </script>
 
-<template>  
-<div class="flex md:flex-row flex-col" v-for="item in study" :key="item.id">
-    <div class="w-full md:w-1/3  p-4">
-        <div class="text-lg font-semibold text-amber-600">{{ item.description }}</div>
-        <div class="text-xxl font-semibold">{{ item.date }}</div> 
-    </div>
-    <div class="p-4 w-full md:w-2/3"> 
-        <div class="text-lg font-semibold">{{ item.stelle }}</div>
-        <div class="text-xxl">{{item.institution  }}</div>
-    </div>
-</div>
-    </template>
+<template>
+  <ol class="cv-list">
+    <li v-for="item in study" :key="item.id" class="cv-entry">
+      <div>
+        <p class="cv-date">{{ item.date }}</p>
+        <p class="cv-type">{{ item.description }}</p>
+      </div>
+      <div class="cv-details">
+        <h3>{{ item.stelle }}</h3>
+        <p>{{ item.institution }}</p>
+      </div>
+    </li>
+  </ol>
+</template>

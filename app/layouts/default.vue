@@ -1,22 +1,25 @@
 <script setup lang="ts">
-import Aside from "~/components/Aside.vue";
+import MenuListe from "~/components/MenuListe.vue";
+import SozialList from "~/components/sozial/SozialList.vue";
 </script>
 
 <template>
-  <div class="m-4 bg-white shadow-md test">
-    <div class="flex md:flex-row flex-col my-8">
-      <Aside />
-      <div class="main w-full md:w-3/4 px-8">
-        <Slider />
-        <slot />
+  <div class="site">
+    <a class="skip-link" href="#main-content">Zum Inhalt</a>
+
+    <header class="site-header">
+      <MenuListe class="site-wrap header-inner" />
+    </header>
+
+    <main id="main-content" class="site-wrap site-main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-wrap footer-inner">
+        <p>Maksim Shumkov <span>· Frontend Developer</span></p>
+        <SozialList />
       </div>
-      <Sidebar />
-    </div>
+    </footer>
   </div>
 </template>
-
-<style lang="css">
-.test {
-  border-radius: 25px;
-}
-</style>
