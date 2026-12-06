@@ -45,5 +45,5 @@ jobs:
           : "${VERCEL_PROJECT_ID:?Set the VERCEL_PROJECT_ID repository secret.}"
 
           vercel pull --yes --environment=production --token "$VERCEL_TOKEN"
-          vercel build --prod --token "$VERCEL_TOKEN"
+          NITRO_PRESET=vercel vercel build --prod --token "$VERCEL_TOKEN"
           vercel deploy --prebuilt --prod --yes --token "$VERCEL_TOKEN"
