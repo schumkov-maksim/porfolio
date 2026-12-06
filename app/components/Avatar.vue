@@ -33,6 +33,8 @@ const store = useStore();
 .profile-person img {
   max-width: 100%;
   height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
   border-radius: 1rem;
 }
 

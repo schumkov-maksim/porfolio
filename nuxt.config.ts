@@ -9,6 +9,16 @@ export default defineNuxtConfig({
     }
   },
   css: ['~/assets/css/portfolio.css'],
+  image: {
+    screens: {
+      avatar: 144,
+      avatar2x: 288,
+      card: 350,
+      card2x: 700,
+      cardWide: 540,
+      cardWide2x: 1080
+    }
+  },
   routeRules: {
     '/job': { redirect: { to: '/#berufsweg', statusCode: 301 }, prerender: true },
     '/study': { redirect: { to: '/#ausbildung', statusCode: 301 }, prerender: true }
