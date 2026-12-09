@@ -6,7 +6,7 @@ const store = useStore();
 
 useSeoMeta({
   title: "Projekte · Maksim Shumkov",
-  description: "Frontend-Projekte von Maksim Shumkov, darunter Website-Templates für TYPO3 und WordPress sowie eine Quiz-App mit React.",
+  description: "Frontend-Projekte von Maksim Shumkov: ein Kanban-Board mit Nuxt, eine Quiz-App mit React und ein Website-Template für Carsharing.",
 });
 </script>
 
@@ -14,7 +14,7 @@ useSeoMeta({
   <div>
     <header class="page-lead">
       <h1>Projekte</h1>
-      <p>Website-Templates, öffentliche Websites und Webanwendungen aus meiner Frontend-Arbeit.</p>
+      <p>Ein Kanban-Board, eine Quiz-App und ein Website-Template für Carsharing.</p>
     </header>
 
     <Portfolio :projects="store.portfolio" />
